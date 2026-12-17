@@ -13,6 +13,20 @@ This plugin can be installed via:
 
     python -m pip install pelican-algolia
 
+Version 3.0.0 and later need:
+
+* Python 3.11 or later
+* Pelican 4.5 or later
+* the Algolia Python client `algoliasearch` 4.x, which pip installs with the plugin
+
+### Upgrading from 2.x
+
+Version 2.2.0 was written for `algoliasearch` 2.x but allowed any newer version. A fresh install of 2.2.0 now gets `algoliasearch` 4.x and fails with `ModuleNotFoundError: No module named 'algoliasearch.search_client'`. Upgrade to 3.0.0:
+
+    python -m pip install --upgrade pelican-algolia
+
+No configuration changes are needed. Records keep the same fields and the same `objectID`, so existing records are updated in place.
+
 Prerequisites
 -------------
 1. Create an [Algolia](https://www.algolia.com/) account
@@ -40,6 +54,20 @@ ALGOLIA_INDEX_NAME = "<You Algolia App Index name>"
 import os
 ALGOLIA_ADMIN_API_KEY = os.environ.get("ALGOLIA_ADMIN_API_KEY")
 ```
+
+When `ALGOLIA_APP_ID`, `ALGOLIA_ADMIN_API_KEY` and `ALGOLIA_INDEX_NAME` are all set, the plugin sends one record per article to the index after Pelican writes the articles. If any of them is missing, it logs a warning and skips indexing.
+
+Each record has these fields:
+
+| Field      | Value                                   |
+| ---------- | --------------------------------------- |
+| `objectID` | SHA-256 hash of the article slug        |
+| `title`    | article title                           |
+| `slug`     | article slug                            |
+| `url`      | article URL, relative to the site       |
+| `content`  | article content as HTML                 |
+| `category` | category name                           |
+| `tags`     | list of tag names                       |
 
 Building Search bars
 ---------------------
