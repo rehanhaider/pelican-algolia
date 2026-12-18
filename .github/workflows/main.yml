@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.13"]
+        python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v7
       - name: Set up Python ${{ matrix.python-version }}
@@ -20,7 +20,7 @@ jobs:
         id: pip-cache
         with:
           path: ~/.cache/pip
-          key: pip-${{ hashFiles('**/pyproject.toml') }}
+          key: pip-${{ matrix.python-version }}-${{ hashFiles('**/pyproject.toml') }}
       - name: Upgrade Pip
         run: python -m pip install --upgrade pip
       - name: Install Poetry
@@ -30,11 +30,15 @@ jobs:
         id: poetry-cache
         with:
           path: ~/.cache/pypoetry/virtualenvs
-          key: poetry-${{ hashFiles('**/poetry.lock') }}
+          key: poetry-${{ matrix.python-version }}-${{ hashFiles('**/pyproject.toml') }}
       - name: Install dependencies
         run: |
           poetry run pip install --upgrade pip
           poetry install
+      - name: Run tests
+        run: poetry run invoke tests
+      - name: Run linters
+        run: poetry run invoke lint
 
   deploy:
     name: Deploy
