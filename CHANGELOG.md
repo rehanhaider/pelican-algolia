@@ -1,6 +1,23 @@
 CHANGELOG
 =========
 
+3.0.1 - 2026-12-18
+------------------
+
+Documentation and packaging fixes. The plugin code is unchanged and there
+are no configuration changes.
+
+- README: the search box example now uses algoliasearch v5 and
+  `@algolia/autocomplete-js` v1, loaded with Subresource Integrity hashes.
+- README: the plugin needs the Write API key, or a key with the `addObject`
+  permission, not the Admin API key.
+- README: the minimum Pelican version is 4.7.
+- Package metadata now requires Pelican 4.7 or later (`pelican>=4.7`).
+  Pelican 4.5 and 4.6 fail to import on a fresh install with Python 3.11
+  or later.
+- CI now runs the tests and linters on Python 3.11 and 3.13.
+- Updated the development tools.
+
 3.0.0 - 2026-12-17
 ------------------
 
