@@ -1,7 +1,7 @@
 CHANGELOG
 =========
 
-3.0.0 - 2026-12-18
+3.0.0 - 2026-12-17
 ------------------
 
 Breaking: ported the plugin to the current Algolia Python client.
